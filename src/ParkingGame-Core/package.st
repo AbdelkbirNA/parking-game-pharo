@@ -1,0 +1,2 @@
+Package { #name : 'ParkingGame-Core' }
+

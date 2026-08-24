@@ -1,0 +1,9 @@
+*.image
+*.changes
+*.sources
+PharoDebug.log
+pharo
+pharo-ui
+pharo-local/
+pharo-vm/
+
