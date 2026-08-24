@@ -171,6 +171,11 @@ ParkingTest >> testParkingDimensionsAreFixed [
 ]
 
 { #category : 'tests - configuration' }
+ParkingTest >> testParkingTargetMustBeCharacter [
+	self should: [ Parking target: 'X' ] raise: ParkingError
+]
+
+{ #category : 'tests - configuration' }
 ParkingTest >> testRejectsWrongTargetColumn [
 	| parking |
 	parking := Parking target: $X.
@@ -190,15 +195,6 @@ ParkingTest >> testRejectsWrongTargetOrientation [
 
 { #category : 'tests - configuration' }
 ParkingTest >> testRetrievesVehicleByIdentifier [
-	| parking vehicle |
-	parking := Parking target: $X.
-	vehicle := self horizontalVehicle: $A at: 1 @ 1 length: 2.
-	parking addVehicle: vehicle.
-	self assert: (parking vehicleIdentifiedBy: $A) identicalTo: vehicle
-]
-
-{ #category : 'tests - configuration' }
-ParkingTest >> testAddsValidVehicle [
 	| parking vehicle |
 	parking := Parking target: $X.
 	vehicle := self horizontalVehicle: $A at: 1 @ 1 length: 2.
@@ -272,6 +268,13 @@ ParkingTest >> testVehicleAtReturnsNilForEmptyPosition [
 ]
 
 { #category : 'tests - configuration' }
+ParkingTest >> testVehicleAtOutOfBoardPositionRaisesParkingError [
+	| parking |
+	parking := Parking target: $X.
+	self should: [ parking vehicleAt: 7 @ 1 ] raise: ParkingError
+]
+
+{ #category : 'tests - configuration' }
 ParkingTest >> testVehicleAtReturnsVehicleForOccupiedPosition [
 	| parking vehicle |
 	parking := Parking target: $X.
@@ -299,4 +302,3 @@ ParkingTest >> verticalVehicle: anIdentifier at: aPoint length: aLength [
 		length: aLength
 		orientation: #vertical
 ]
-

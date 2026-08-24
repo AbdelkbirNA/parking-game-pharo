@@ -41,19 +41,13 @@ The parking contains vehicles placed on a fixed 6x6 board. Each vehicle occupies
 
 ## Installation
 
-Clone the repository, open Pharo 13.1, and load the project with Metacello:
+Clone the repository, open a Pharo 13.1 image, and load the project with Metacello:
 
 ```smalltalk
 Metacello new
 	baseline: 'ParkingGame';
 	repository: 'tonel:///absolute/path/to/parking-game-pharo/src';
-	load.
-```
-
-From this repository root, the same load was verified headlessly with:
-
-```sh
-./pharo Pharo.image eval "Metacello new baseline: 'ParkingGame'; repository: 'tonel://src'; load: 'Tests'"
+	load: 'Tests'.
 ```
 
 ## Quick Start
@@ -87,18 +81,41 @@ parking addVehicle: (ParkingVehicle
 
 (ParkingAsciiRenderer on: parking) render.
 parking moveVehicle: $X by: 1.
+(ParkingAsciiRenderer on: parking) render.
 parking isSolved.
 ```
+
+The first rendering is:
+
+```text
++------+
+|AA B  |
+|   B  |
+|CC B  |
+|   X  |
+|   X  |
+|      |
++---=--+
+```
+
+After `parking moveVehicle: $X by: 1`, the rendering is:
+
+```text
++------+
+|AA B  |
+|   B  |
+|CC B  |
+|      |
+|   X  |
+|   X  |
++---=--+
+```
+
+The move answers `true`, and `parking isSolved` answers `true`.
 
 ## Tests
 
 Run the `ParkingGame-Tests` package with SUnit.
-
-The suite can also be run headlessly from this repository root:
-
-```sh
-./pharo Pharo.image eval "Metacello new baseline: 'ParkingGame'; repository: 'tonel://src'; load: 'Tests'. [ | suite | suite := TestSuite named: 'ParkingGame tests'. suite addTests: ((Smalltalk globals at: #ParkingVehicleTest) suite tests). suite addTests: ((Smalltalk globals at: #ParkingTest) suite tests). suite addTests: ((Smalltalk globals at: #ParkingAsciiRendererTest) suite tests). suite run printString ] value"
-```
 
 ## Scope
 
@@ -108,4 +125,3 @@ Intentionally absent features:
 - solver;
 - persistence;
 - undo/history.
-

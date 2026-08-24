@@ -92,7 +92,7 @@ ParkingVehicle >> validateDisplacement: aDisplacement [
 
 { #category : 'validation' }
 ParkingVehicle >> validateIdentifier: anIdentifier [
-	(anIdentifier class = Character)
+	anIdentifier isCharacter
 		ifFalse: [ ParkingError signal: 'Vehicle identifier must be a Character' ]
 ]
 
@@ -110,9 +110,8 @@ ParkingVehicle >> validateOrientation: anOrientation [
 
 { #category : 'validation' }
 ParkingVehicle >> validatePosition: aPoint [
-	(aPoint class = Point)
+	aPoint isPoint
 		ifFalse: [ ParkingError signal: 'Vehicle position must be a Point' ].
 	((aPoint x isKindOf: Integer) and: [ aPoint y isKindOf: Integer ])
 		ifFalse: [ ParkingError signal: 'Vehicle position coordinates must be Integers' ]
 ]
-

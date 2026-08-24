@@ -29,6 +29,11 @@ Parking >> addVehicle: aVehicle [
 Parking >> canMoveVehicle: anIdentifier by: aDisplacement [
 	| vehicle |
 	vehicle := self vehicleIdentifiedBy: anIdentifier.
+	^ self canMoveVehicleObject: vehicle by: aDisplacement
+]
+
+{ #category : 'private' }
+Parking >> canMoveVehicleObject: vehicle by: aDisplacement [
 	self validateDisplacement: aDisplacement.
 	aDisplacement = 0 ifTrue: [ ^ true ].
 	1 to: aDisplacement abs do: [ :step |
@@ -71,7 +76,7 @@ Parking >> isSolved [
 Parking >> moveVehicle: anIdentifier by: aDisplacement [
 	| vehicle |
 	vehicle := self vehicleIdentifiedBy: anIdentifier.
-	(self canMoveVehicle: anIdentifier by: aDisplacement)
+	(self canMoveVehicleObject: vehicle by: aDisplacement)
 		ifFalse: [ ^ false ].
 	vehicle moveBy: aDisplacement.
 	^ true
@@ -109,7 +114,7 @@ Parking >> validateDisplacement: aDisplacement [
 
 { #category : 'validation' }
 Parking >> validateIdentifier: anIdentifier [
-	(anIdentifier class = Character)
+	anIdentifier isCharacter
 		ifFalse: [ ParkingError signal: 'Identifier must be a Character' ]
 ]
 
@@ -128,7 +133,7 @@ Parking >> validateNoOverlapFor: aVehicle [
 
 { #category : 'validation' }
 Parking >> validatePositionArgument: aPoint [
-	(aPoint class = Point)
+	aPoint isPoint
 		ifFalse: [ ParkingError signal: 'Parking position must be a Point' ].
 	((aPoint x isKindOf: Integer) and: [ aPoint y isKindOf: Integer ])
 		ifFalse: [ ParkingError signal: 'Parking position coordinates must be Integers' ].
@@ -176,4 +181,3 @@ Parking >> vehicleIdentifiedBy: anIdentifier [
 Parking >> width [
 	^ 6
 ]
-
